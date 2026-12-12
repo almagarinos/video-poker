@@ -235,6 +235,32 @@ document.getElementById("closeBtn").addEventListener('click', () => {
 
 
 
+
+//////// Trucos secretos para hacer trampas por consola ////////
+function verCartasOcultasDelMazo() {
+    let numCartasRestantes = deck.length;
+    let cartas = new Array(numCartasRestantes);
+    for(let i = 0; i < numCartasRestantes; i++) {
+        cartas[i] = {
+            "Orden siguiente": (numCartasRestantes - i) + "ª",
+            "Carta del mazo": deck[i].value + deck[i].suit
+        };
+    }
+    console.table(cartas);
+}
+
+function quitarCartasHastaLaNumero(numCartas) {
+    // Quita del mazo las primeras siguientes numCartas
+    for(let i = 1; i <= numCartas; i++) {
+        deck.pop();
+    }
+
+    // Muestra las cartas restantes del mazo
+    verCartasOcultasDelMazo();
+}
+
+
+
 //////// Inicio de la aplicación ////////
 createDeck();
 dealHand();

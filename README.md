@@ -5,7 +5,7 @@ Juego de cartas de casino, en su modalidad *Jacks or Better*, implementado como 
 En ningún momento de este proyecto se realizarán apuestas con dinero real, siempre serán cantidades ficticias.
 
 
-## 📈 Versión 1.0.0
+## 📈 Versión 1.0.1
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000) ![HTML](https://img.shields.io/badge/HTML-%23E34F26.svg?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-639?logo=css&logoColor=fff)
 
 Esta es una versión estable del proyecto, desarrollada únicamente con tecnologías Front-End nativas: JavaScript, HTML y CSS. Se ha testado con éxito en diferentes tamaños de pantalla.
@@ -122,3 +122,38 @@ hand = [
 ```
 
 Entonces, la mano de cartas que se reparte es exactamente la indicada en ese código. Si no descartamos ninguna carta, la jugada que se evalúa es esa misma, comprobando que la aplicación responde a las reglas. En el ejemplo anterior se tiene una escalera.
+
+
+## 🧙‍♀️ Funciones secretas
+
+Se puede hacer trampas por consola recurriendo al truco de llamar dos funciones secretas escondidas en el código. En el archivo `video-poker/assets/js/app.js` se encuentran `verCartasOcultasDelMazo()` y `quitarCartasHastaLaNumero(numCartas)`.
+
+Para usar esas funciones, hay que acceder a las herramientas de desarrollador (*DevTools*) del navegador, idealmente en un dispositivo de sobremesa (*desktop*). Para ello, desde la propia pestaña abierta de la aplicación, pulsamos F12 para abrir dichas herramientas, cuya opción "Console" es la que debemos seleccionar.
+
+Por ejemplo, si primero usamos `verCartasOcultasDelMazo()` podríamos ver:
+
+| (index) | Orden siguiente | Carta del mazo |
+|---------|-----------------|----------------|
+| 0       | '47ª'           | '4♥️'           |
+| 1       | '46ª'           | '5♦️'           |
+| 2       | '45ª'           | 'A♠️'           |
+| 3       | '44ª'           | '10♣️'          |
+| ...     | ...             | ...            |
+| 43      | '4ª'            | '10♠️'          |
+| 44      | '3ª'            | 'K♠️'           |
+| 45      | '2ª'            | '6♥️'           |
+| 46      | '1ª'            | '6♣️'           |
+
+Después de usar `quitarCartasHastaLaNumero(2)`, por ejemplo, se quedaría así:
+
+| (index) | Orden siguiente | Carta del mazo |
+|---------|-----------------|----------------|
+| 0       | '45ª'           | '4♥️'           |
+| 1       | '44ª'           | '5♦️'           |
+| 2       | '43ª'           | 'A♠️'           |
+| 3       | '42ª'           | '10♣️'          |
+| ...     | ...             | ...            |
+| 43      | '2ª'            | '10♠️'          |
+| 44      | '1ª'            | 'K♠️'           |
+
+Esto es interesante si, por ejemplo, ya tenemos tres cartas de picas (♠️) y queremos conseguir otras dos también de picas para tener la jugada de "color" en nuestra mano. De este modo, descartando las dos cartas que no interesan, se sustituirían por las dos siguientes, que ahora serían '10♠️' y 'K♠️'.
