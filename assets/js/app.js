@@ -1,10 +1,65 @@
 //////// Variables globales ////////
 const information = document.getElementById("info");
 const playButton = document.getElementById("playBtn");
+const msg = document.getElementById("message");
+const bet = document.getElementById("betInput");
+const credit = document.getElementById("totalEuros");
 const dialogInfo = document.querySelector('#dialogTable');
 const values = ["2","3","4","5","6","7","8","9","10",
                 "J","Q","K","A"]; // Índices de la baraja de cartas
 const suits = ["♣️","♦️","♥️","♠️"]; // Palos de la baraja francesa
+const pokerHandRanking = [
+    {
+        descripcion: "✅ Escalera real de color",
+        mensaje: "👍 Gana lo apostado multiplicado por 250",
+        multiplicador: 250
+    },
+    {
+        descripcion: "✅ Escalera de color",
+        mensaje: "👍 Gana lo apostado multiplicado por 40",
+        multiplicador: 40
+    },
+    {
+        descripcion: "✅ Póker",
+        mensaje: "👍 Gana lo apostado multiplicado por 20",
+        multiplicador: 20
+    },
+    {
+        descripcion: "✅ Full",
+        mensaje: "👍 Gana lo apostado multiplicado por 9",
+        multiplicador: 9
+    },
+    {
+        descripcion: "✅ Color",
+        mensaje: "👍 Gana lo apostado multiplicado por 6",
+        multiplicador: 6
+    },
+    {
+        descripcion: "✅ Escalera",
+        mensaje: "👍 Gana lo apostado multiplicado por 5",
+        multiplicador: 5
+    },
+    {
+        descripcion: "✅ Trío",
+        mensaje: "👍 Gana el triple de lo apostado",
+        multiplicador: 3
+    },
+    {
+        descripcion: "✅ Doble pareja",
+        mensaje: "👍 Gana el doble de lo apostado",
+        multiplicador: 2
+    },
+    {
+        descripcion: "✅ Pareja de jotas o mejor",
+        mensaje: "👍 Gana lo apostado",
+        multiplicador: 1
+    },
+    {
+        descripcion: "❌ Sin premio",
+        mensaje: "👎 Pierde lo apostado",
+        multiplicador: 0
+    }
+]; // Orden jerárquico de las manos de póker posibles
 let deck = []; // Mazo de 52 cartas de la baraja francesa
 let hand = []; // Mano de 5 cartas del jugador tras repartir
 let firstDraw = true; // Primer reparto de cartas (sin descartes)
@@ -154,39 +209,89 @@ function evaluateHand(cards) {
         }    
     }
 
-    if(highStraight && flush)
-        return "✅ Escalera real de color";
+    if(highStraight && flush) {
+        return [
+            pokerHandRanking[0].descripcion,
+            pokerHandRanking[0].mensaje,
+            pokerHandRanking[0].multiplicador
+        ];
+    }
 
-    if(straight && flush)
-        return "✅ Escalera de color";
+    if(straight && flush) {
+        return [
+            pokerHandRanking[1].descripcion,
+            pokerHandRanking[1].mensaje,
+            pokerHandRanking[1].multiplicador
+        ];
+    }
 
-    if(repetitions[0] === 4)
-        return "✅ Póker";
+    if(repetitions[0] === 4) {
+        return [
+            pokerHandRanking[2].descripcion,
+            pokerHandRanking[2].mensaje,
+            pokerHandRanking[2].multiplicador
+        ];
+    }
 
-    if(repetitions[0] === 3 && repetitions[1] === 2)
-        return "✅ Full";
+    if(repetitions[0] === 3 && repetitions[1] === 2) {
+        return [
+            pokerHandRanking[3].descripcion,
+            pokerHandRanking[3].mensaje,
+            pokerHandRanking[3].multiplicador
+        ];
+    }
 
-    if(flush)
-        return "✅ Color";
+    if(flush) {
+        return [
+            pokerHandRanking[4].descripcion,
+            pokerHandRanking[4].mensaje,
+            pokerHandRanking[4].multiplicador
+        ];
+    }
 
-    if(straight)
-        return "✅ Escalera";
+    if(straight) {
+        return [
+            pokerHandRanking[5].descripcion,
+            pokerHandRanking[5].mensaje,
+            pokerHandRanking[5].multiplicador
+        ];
+    }
 
-    if(repetitions[0] === 3)
-        return "✅ Trío";
+    if(repetitions[0] === 3) {
+        return [
+            pokerHandRanking[6].descripcion,
+            pokerHandRanking[6].mensaje,
+            pokerHandRanking[6].multiplicador
+        ];
+    }
 
-    if(repetitions[0] === 2 && repetitions[1] === 2)
-        return "✅ Doble pareja";
+    if(repetitions[0] === 2 && repetitions[1] === 2) {
+        return [
+            pokerHandRanking[7].descripcion,
+            pokerHandRanking[7].mensaje,
+            pokerHandRanking[7].multiplicador
+        ];
+    }
 
     const pairValue = Object.keys(counts).find(k => counts[k] === 2);
 
     if(pairValue) {
         const highPair = ["J","Q","K","A"].includes(pairValue);
 
-        if(highPair) return "✅ Pareja de jotas o mejor";
+        if(highPair) {
+            return [
+                pokerHandRanking[8].descripcion,
+                pokerHandRanking[8].mensaje,
+                pokerHandRanking[8].multiplicador
+            ];
+        }
     }
 
-    return "❌ Sin premio";
+    return [
+        pokerHandRanking[9].descripcion,
+        pokerHandRanking[9].mensaje,
+        pokerHandRanking[9].multiplicador
+    ];
 }
 
 
@@ -198,9 +303,11 @@ playButton.addEventListener("click", () => {
         dealHand();
 
         information.textContent =
-        "Pulsa de 0 a 5 cartas que quieras cambiar y confirma la jugada.";
+        "Pulse de 0 a 5 cartas que quiera cambiar y confirme la jugada...";
         information.classList.toggle("result");
         playButton.textContent = "Confirmar jugada";
+        msg.textContent = `🎰 Está apostando ${bet.textContent} €`;
+        credit.textContent = parseInt(credit.textContent) - parseInt(bet.textContent);
         firstDraw = true;
 
         return;
@@ -218,9 +325,11 @@ playButton.addEventListener("click", () => {
 
     const result = evaluateHand(hand);
 
-    information.textContent = result;
+    information.textContent = result[0];
     information.classList.toggle("result");
     playButton.textContent = "Nueva partida";
+    msg.textContent = result[1];
+    credit.textContent = parseInt(credit.textContent) + parseInt(bet.textContent) * result[2];
     firstDraw = false;
 });
 

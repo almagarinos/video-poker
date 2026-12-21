@@ -5,15 +5,17 @@ Juego de cartas de casino, en su modalidad *Jacks or Better*, implementado como 
 En ningún momento de este proyecto se realizarán apuestas con dinero real, siempre serán cantidades ficticias.
 
 
-## 📈 Versión 1.0.1
+## 📈 Versión 1.1.0
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000) ![HTML](https://img.shields.io/badge/HTML-%23E34F26.svg?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS-639?logo=css&logoColor=fff)
 
 Esta es una versión estable del proyecto, desarrollada únicamente con tecnologías Front-End nativas: JavaScript, HTML y CSS. Se ha testado con éxito en diferentes tamaños de pantalla.
 
 La aplicación no necesita procesos de compilación, ni instalación de dependencias, ni conexión a Internet. La única excepción es el enlace al tutorial en vídeo, pero no impide jugar.
 
+En esta versión, la cantidad que se apuesta en cada jugada es de 1 €, comenzando con un saldo inicial de 100 €. De momento aún no se puede especificar la cuantía deseada.
+
 Actualmente se puede jugar perfectamente entendiendo cómo se forman las jugadas del póker (manos), pero todavía no se han implementado estas funcionalidades:
-- Posibilidad de realizar apuestas.
+- Posibilidad de especificar las apuestas.
 - Posibilidad de jugar con comodines.
 - Modalidades distintas a la actual.
 - Juego de "Doble o Nada" tras ganar.

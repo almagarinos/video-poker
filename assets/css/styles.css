@@ -19,6 +19,12 @@ h1 {
     text-wrap: balance;
 }
 
+p.txt-balanced {
+    margin: 0px;
+    font-weight: bold;
+    letter-spacing: 0.25px;
+}
+
 .btn {
     font-size: 1rem;
     font-weight: bold;
@@ -42,7 +48,7 @@ h1 {
     justify-content: center;
     flex-wrap: wrap;
     gap: 15px;
-    margin: 24px 0px;
+    margin: 20px 0px;
 }
 
 .card {
@@ -118,12 +124,10 @@ h1 {
     line-height: 1;
     font-weight: bold;
     letter-spacing: 0.25px;
-    margin-bottom: 12px;
 }
 
 #info.result {
     font-size: 1.5rem;
-    margin-right: 6px;
 }
 
 .btn#playBtn {
